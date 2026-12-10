@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://oyu56clqi7oa"]
+
+[ext_resource type="Texture2D" uid="uid://eodv81e6kv64" path="res://assets/textures/characters/shadow.png" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://bwm21basxts55" path="res://scenes/player/player.gd" id="1_gmlin"]
+[ext_resource type="Texture2D" uid="uid://cj01uwpfi7h2t" path="res://assets/textures/characters/player-body.png" id="2_gmlin"]
+[ext_resource type="PackedScene" uid="uid://duv2eru50srge" path="res://scenes/weapons/pistol/pistol.tscn" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://bxk4yei3ydnmr" path="res://scenes/player/debug_menu.gd" id="5_p47bc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwnao"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="Animation" id="Animation_lvxji"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_75vfm"]
+resource_name = "hurt"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_gmlin"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_p47bc"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lvxji"]
+_data = {
+&"RESET": SubResource("Animation_lvxji"),
+&"hurt": SubResource("Animation_75vfm"),
+&"idle": SubResource("Animation_gmlin"),
+&"walk": SubResource("Animation_p47bc")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwnao"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_air0l"]
+radius = 4.0
+height = 10.0
+
+[node name="Player" type="CharacterBody2D" unique_id=400971612 node_paths=PackedStringArray("armNode", "weapon", "bodySprite", "aniPlayer", "actionTimer", "muzzle")]
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("1_gmlin")
+armNode = NodePath("arm")
+weapon = NodePath("arm/Pistol")
+bodySprite = NodePath("bodySprite")
+aniPlayer = NodePath("AnimationPlayer")
+actionTimer = NodePath("Timer")
+muzzle = NodePath("arm/Pistol/muzzle")
+
+[node name="shadowSprite" type="Sprite2D" parent="." unique_id=1632959512]
+position = Vector2(-7, -2)
+texture = ExtResource("1_dovo2")
+centered = false
+
+[node name="bodySprite" type="Sprite2D" parent="." unique_id=519251101]
+position = Vector2(-8, -16)
+texture = ExtResource("2_gmlin")
+centered = false
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1007562295]
+position = Vector2(-1, -2)
+rotation = 1.5707964
+scale = Vector2(0.79999876, 0.64)
+shape = SubResource("CapsuleShape2D_xwnao")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2031079809]
+libraries/ = SubResource("AnimationLibrary_lvxji")
+autoplay = &"idle"
+
+[node name="arm" type="Node2D" parent="." unique_id=746663882]
+position = Vector2(0, -4)
+
+[node name="Pistol" parent="arm" unique_id=1636633791 instance=ExtResource("4_lvxji")]
+position = Vector2(4, 0)
+
+[node name="muzzle" type="Node2D" parent="arm/Pistol" unique_id=1512290754]
+position = Vector2(9, -3)
+
+[node name="Timer" type="Timer" parent="." unique_id=1253543295]
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=665377395]
+limit_left = 0
+limit_top = 0
+limit_right = 340
+limit_bottom = 270
+limit_smoothed = true
+
+[node name="DebugMenu" type="Control" parent="Camera2D" unique_id=935148519]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -30.0
+offset_top = -22.0
+script = ExtResource("5_p47bc")
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D/DebugMenu" unique_id=785230894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21960784, 0.21960784, 0.21960784, 0.54901963)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/DebugMenu" unique_id=1035429742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Camera2D/DebugMenu/VBoxContainer" unique_id=1440062610]
+layout_mode = 2
+theme_override_font_sizes/font_size = 2
+text = "Current State"
+
+[node name="PlayerStateLabel" type="Label" parent="Camera2D/DebugMenu/VBoxContainer" unique_id=1343314893]
+layout_mode = 2
+theme_override_font_sizes/font_size = 2
+text = "Current State"
+
+[node name="MagnetArea" type="Area2D" parent="." unique_id=47573184]
+position = Vector2(-1, -2)
+collision_layer = 0
+collision_mask = 16
+
+[node name="MagnetSphere" type="CollisionShape2D" parent="MagnetArea" unique_id=1756681508]
+shape = SubResource("CircleShape2D_xwnao")
+
+[node name="HurtArea" type="Area2D" parent="." unique_id=1836947159]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea" unique_id=178136712]
+position = Vector2(0, -5)
+shape = SubResource("CapsuleShape2D_air0l")

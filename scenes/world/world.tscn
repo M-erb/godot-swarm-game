@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://0k424qcqvl3b"]
+
+[ext_resource type="Script" uid="uid://b8e6u1nn2tkno" path="res://scenes/world/world.gd" id="1_6m72w"]
+[ext_resource type="Texture2D" uid="uid://ceb2ba6cwhgf4" path="res://assets/textures/backgrounds/map-background.png" id="1_dphjl"]
+[ext_resource type="PackedScene" uid="uid://oyu56clqi7oa" path="res://scenes/player/player.tscn" id="2_sl2e5"]
+[ext_resource type="Script" uid="uid://c1eiw1lkcyutu" path="res://scenes/world/bullet_spawner.gd" id="2_v5dby"]
+[ext_resource type="Script" uid="uid://dbbx5vo4s7jqg" path="res://scenes/world/enemy_spawner.gd" id="3_v5dby"]
+[ext_resource type="PackedScene" uid="uid://31ib00quq6b0" path="res://scenes/ui/main_ui.tscn" id="6_t5ptc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwnao"]
+size = Vector2(20, 286)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6m72w"]
+size = Vector2(359, 17)
+
+[node name="World" type="Node2D" unique_id=722410998 node_paths=PackedStringArray("bulletSpawner", "enemySpawner", "player", "enemyTimer")]
+y_sort_enabled = true
+script = ExtResource("1_6m72w")
+bulletSpawner = NodePath("BulletSpawner")
+enemySpawner = NodePath("EnemySpawner")
+player = NodePath("Player")
+enemyTimer = NodePath("EnemyTimer")
+
+[node name="groundSprite" type="Sprite2D" parent="." unique_id=1797830883]
+texture = ExtResource("1_dphjl")
+centered = false
+
+[node name="horzWalls" type="StaticBody2D" parent="." unique_id=1969151243]
+position = Vector2(10, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="horzWalls" unique_id=851098909]
+position = Vector2(-10, 136)
+shape = SubResource("RectangleShape2D_xwnao")
+
+[node name="horzWalls2" type="StaticBody2D" parent="." unique_id=1969332251]
+position = Vector2(349, 4)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="horzWalls2" unique_id=551126862]
+position = Vector2(-10, 132)
+shape = SubResource("RectangleShape2D_xwnao")
+
+[node name="vertWall" type="StaticBody2D" parent="." unique_id=620508604]
+position = Vector2(0, 10)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="vertWall" unique_id=224775417]
+position = Vector2(169.5, -8.5)
+shape = SubResource("RectangleShape2D_6m72w")
+
+[node name="vertWall2" type="StaticBody2D" parent="." unique_id=1796401011]
+position = Vector2(0, 279)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="vertWall2" unique_id=1528795650]
+position = Vector2(170, -8.5)
+shape = SubResource("RectangleShape2D_6m72w")
+
+[node name="Player" parent="." unique_id=400971612 instance=ExtResource("2_sl2e5")]
+position = Vector2(148, 152)
+
+[node name="BulletSpawner" type="Node2D" parent="." unique_id=133266137]
+script = ExtResource("2_v5dby")
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=380991888]
+script = ExtResource("3_v5dby")
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1526726484]
+wait_time = 5.0
+autostart = true
+
+[node name="UI" parent="." unique_id=1339133992 node_paths=PackedStringArray("player") instance=ExtResource("6_t5ptc")]
+player = NodePath("../Player")

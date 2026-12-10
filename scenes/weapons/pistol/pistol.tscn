@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://duv2eru50srge"]
+
+[ext_resource type="Texture2D" uid="uid://drtbxr8gihhlc" path="res://assets/textures/pistol.png" id="1_nrugr"]
+[ext_resource type="Script" uid="uid://7l45d46xb3i7" path="res://scenes/weapons/pistol/pistol.gd" id="2_eitid"]
+[ext_resource type="Texture2D" uid="uid://d30fmghimswcx" path="res://assets/textures/muzzle-flash.png" id="3_wwesv"]
+
+[sub_resource type="Animation" id="Animation_4jni1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("flashSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_r3071"]
+resource_name = "action"
+length = 0.19999999999999998
+step = 0.04
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("flashSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_60a84"]
+_data = {
+&"RESET": SubResource("Animation_4jni1"),
+&"action": SubResource("Animation_r3071")
+}
+
+[node name="Pistol" type="Sprite2D" unique_id=1636633791]
+texture = ExtResource("1_nrugr")
+centered = false
+offset = Vector2(-5, -9)
+hframes = 4
+script = ExtResource("2_eitid")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2060506606]
+libraries/ = SubResource("AnimationLibrary_60a84")
+
+[node name="flashSprite" type="Sprite2D" parent="." unique_id=489464839]
+texture = ExtResource("3_wwesv")
+centered = false
+offset = Vector2(11, -12)
+hframes = 5

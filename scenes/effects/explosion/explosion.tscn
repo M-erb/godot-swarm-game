@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://4d8pe4o28w1y"]
+
+[ext_resource type="Script" uid="uid://bwrja0gdpnffm" path="res://scenes/effects/explosion/explosion.gd" id="1_fgc0d"]
+[ext_resource type="Texture2D" uid="uid://bkut4auwebcmg" path="res://assets/textures/spark.png" id="1_uw7vf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwnao"]
+radius = 25.0
+
+[sub_resource type="Animation" id="Animation_fgc0d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ew53l"]
+resource_name = "explosion"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2atod"]
+_data = {
+&"RESET": SubResource("Animation_fgc0d"),
+&"explosion": SubResource("Animation_ew53l")
+}
+
+[node name="Explosion" type="Area2D" unique_id=2113089192]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_fgc0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1707503894]
+texture = ExtResource("1_uw7vf")
+centered = false
+offset = Vector2(-32, -33)
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=706115785]
+shape = SubResource("CircleShape2D_xwnao")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=528758672]
+libraries/ = SubResource("AnimationLibrary_2atod")

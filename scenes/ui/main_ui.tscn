@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://31ib00quq6b0"]
+
+[ext_resource type="Script" uid="uid://dkkrpqjxk8ihq" path="res://scenes/ui/main_ui.gd" id="1_46cp5"]
+[ext_resource type="Texture2D" uid="uid://dx2fq3jdddtor" path="res://assets/textures/ui/ui_clock.png" id="1_l8t6x"]
+[ext_resource type="FontFile" uid="uid://dviamu5j8078l" path="res://assets/fonts/my 3x5 tiny mono pixel font.ttf" id="2_travt"]
+[ext_resource type="Texture2D" uid="uid://bhgpyjp42hkmf" path="res://assets/textures/ui/ui_coin.png" id="3_46cp5"]
+[ext_resource type="Texture2D" uid="uid://dj08c04gkw12x" path="res://assets/textures/ui/ui_heart.png" id="4_travt"]
+[ext_resource type="Texture2D" uid="uid://d1xp2xcas2hmx" path="res://assets/textures/ui/restart-panel.png" id="6_t0li6"]
+[ext_resource type="Texture2D" uid="uid://b2b2bcv2wx804" path="res://assets/textures/backgrounds/game-over.png" id="7_oxwcw"]
+[ext_resource type="PackedScene" uid="uid://duldsrq04080m" path="res://scenes/ui/game_btn.tscn" id="8_oxwcw"]
+
+[node name="UI" type="CanvasLayer" unique_id=1339133992]
+script = ExtResource("1_46cp5")
+
+[node name="ClockImg" type="TextureRect" parent="." unique_id=733108258]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 9.0
+offset_bottom = 9.0
+texture = ExtResource("1_l8t6x")
+
+[node name="TimeleftLabel" type="Label" parent="." unique_id=2091847102]
+offset_left = 13.0
+offset_top = 3.0
+offset_right = 55.0
+offset_bottom = 9.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_travt")
+theme_override_font_sizes/font_size = 6
+text = "20:00"
+
+[node name="ExpImg" type="TextureRect" parent="." unique_id=840063142]
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 9.0
+offset_bottom = 18.0
+texture = ExtResource("3_46cp5")
+
+[node name="ExpLabel" type="Label" parent="." unique_id=176492737]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 55.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 1, 0.4117647, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_travt")
+theme_override_font_sizes/font_size = 6
+text = "0"
+
+[node name="HealthImg" type="TextureRect" parent="." unique_id=1240744295]
+offset_left = 2.0
+offset_top = 20.0
+offset_right = 9.0
+offset_bottom = 27.0
+texture = ExtResource("4_travt")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1977397662]
+offset_left = 13.0
+offset_top = 21.0
+offset_right = 55.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.15686275, 0.4117647, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_travt")
+theme_override_font_sizes/font_size = 6
+text = "10/10"
+
+[node name="GameOverPanel" type="TextureRect" parent="." unique_id=729439276]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -65.5
+offset_right = 88.0
+offset_bottom = 65.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("6_t0li6")
+
+[node name="TextureRect" type="TextureRect" parent="GameOverPanel" unique_id=1957911478]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.5
+offset_right = 169.0
+offset_bottom = 103.5
+texture = ExtResource("7_oxwcw")
+
+[node name="Label" type="Label" parent="GameOverPanel" unique_id=359391663]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -24.0
+offset_right = 44.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.11372549, 0.38431373, 1)
+theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_travt")
+theme_override_font_sizes/font_size = 12
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="GameOverPanel" unique_id=940849876]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = 1.0
+offset_right = 61.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.11372549, 0.38431373, 1)
+theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_travt")
+theme_override_font_sizes/font_size = 12
+text = "Time Left 01:55"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameBtn" parent="GameOverPanel" unique_id=1403142222 instance=ExtResource("8_oxwcw")]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.5
+offset_right = 117.0
+offset_bottom = 128.5

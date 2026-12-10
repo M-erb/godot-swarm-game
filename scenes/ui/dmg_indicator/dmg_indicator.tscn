@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dxnyop41dyco8"]
+
+[ext_resource type="Script" uid="uid://b4yvevf5ppgbg" path="res://scenes/ui/dmg_indicator/dmg_indicator.gd" id="1_cwkfc"]
+[ext_resource type="FontFile" uid="uid://dviamu5j8078l" path="res://assets/fonts/my 3x5 tiny mono pixel font.ttf" id="1_wt0nr"]
+
+[node name="DmgIndicator" type="Node2D" unique_id=886810165]
+script = ExtResource("1_cwkfc")
+
+[node name="DmgLabel" type="Label" parent="." unique_id=344543258]
+z_index = 1
+offset_left = -7.0
+offset_top = -4.0
+offset_right = 23.0
+offset_bottom = 6.0
+scale = Vector2(0.48015225, 0.38508064)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_wt0nr")
+theme_override_font_sizes/font_size = 8
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1

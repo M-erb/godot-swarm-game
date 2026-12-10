@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c22p65r6ql3ty"]
+
+[ext_resource type="Texture2D" uid="uid://eodv81e6kv64" path="res://assets/textures/characters/shadow.png" id="1_8e3ao"]
+[ext_resource type="Script" uid="uid://ddtvqwjh7najo" path="res://scenes/enemies/enemy.gd" id="1_38ino"]
+[ext_resource type="Texture2D" uid="uid://frr6rmt8xwua" path="res://assets/textures/characters/blob.png" id="2_38ino"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwnao"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_fcftc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8e3ao"]
+resource_name = "hurt"
+length = 0.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 0]
+}
+
+[sub_resource type="Animation" id="Animation_lu5c6"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nb6gf"]
+_data = {
+&"RESET": SubResource("Animation_fcftc"),
+&"hurt": SubResource("Animation_8e3ao"),
+&"walk": SubResource("Animation_lu5c6")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwnao"]
+radius = 7.0
+height = 15.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1034634663]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_38ino")
+
+[node name="ShadowSprite" type="Sprite2D" parent="." unique_id=1988910475]
+texture = ExtResource("1_8e3ao")
+centered = false
+offset = Vector2(-7, -1)
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=1205456329]
+position = Vector2(0, 1)
+texture = ExtResource("2_38ino")
+centered = false
+offset = Vector2(-8, -16)
+hframes = 4
+
+[node name="CollisionBody" type="CollisionShape2D" parent="." unique_id=1148259448]
+shape = SubResource("CircleShape2D_xwnao")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1326828286]
+libraries/ = SubResource("AnimationLibrary_nb6gf")
+
+[node name="Timer" type="Timer" parent="." unique_id=36141954]
+one_shot = true
+
+[node name="BulletDetectArea" type="Area2D" parent="." unique_id=472285488]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletDetectArea" unique_id=1557567584]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_xwnao")
