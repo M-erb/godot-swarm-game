@@ -5,7 +5,11 @@ var explosionRes := preload('res://scenes/effects/explosion/explosion.tscn')
 var expRes := preload('res://scenes/enemies/exp/experience.tscn')
 var expIndicatorRes := preload('res://scenes/ui/exp_indicator.tscn')
 
-@onready var player: Player = $"../Player"
+# spawn arrays
+var enemies:Array[Enemy] = []
+var expList:Array[Exp] = []
+
+@export var player: Player = null
 
 func spawnEnemys(amount: int, distance:int = 300) -> void:
 	for i in amount:
@@ -14,6 +18,8 @@ func spawnEnemys(amount: int, distance:int = 300) -> void:
 		add_child(enemy)
 		enemy.global_position = enemy.getRandomSpawnPos(player, distance)
 		enemy.reward = Exp.TYPES.values().pick_random()
+
+		enemies.append(enemy)
 		
 		enemy.explode.connect(spawnExplosion)
 		enemy.dropExp.connect(spawnExp)
@@ -29,6 +35,8 @@ func spawnExplosion(dmg: int, pos: Vector2) -> void:
 func spawnExp(reward: Exp.TYPES, pos: Vector2) -> void:
 	var expDrop:Exp = expRes.instantiate()
 	add_child.call_deferred(expDrop)
+
+	expList.append(expDrop)
 	
 	expDrop.type = reward
 	expDrop.global_position = pos
@@ -40,3 +48,16 @@ func spawnExpIndicator(amt: int, pos: Vector2) -> void:
 	
 	expIndicator.amt = amt
 	expIndicator.global_position = pos
+
+func clearWorld() -> void:
+	for i in enemies:
+		if i and !i.is_queued_for_deletion():
+			i.queue_free()
+	
+	enemies.clear()
+
+	for i in expList:
+		if i and !i.is_queued_for_deletion():
+			i.queue_free()
+	
+	expList.clear()

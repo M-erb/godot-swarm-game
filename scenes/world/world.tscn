@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b8e6u1nn2tkno" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="Texture2D" uid="uid://ceb2ba6cwhgf4" path="res://assets/textures/backgrounds/map-background.png" id="1_dphjl"]
-[ext_resource type="PackedScene" uid="uid://oyu56clqi7oa" path="res://scenes/player/player.tscn" id="2_sl2e5"]
 [ext_resource type="Script" uid="uid://c1eiw1lkcyutu" path="res://scenes/world/bullet_spawner.gd" id="2_v5dby"]
 [ext_resource type="Script" uid="uid://dbbx5vo4s7jqg" path="res://scenes/world/enemy_spawner.gd" id="3_v5dby"]
-[ext_resource type="PackedScene" uid="uid://31ib00quq6b0" path="res://scenes/ui/main_ui.tscn" id="6_t5ptc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwnao"]
 size = Vector2(20, 286)
@@ -18,8 +16,11 @@ y_sort_enabled = true
 script = ExtResource("1_6m72w")
 bulletSpawner = NodePath("BulletSpawner")
 enemySpawner = NodePath("EnemySpawner")
-player = NodePath("Player")
+player = NodePath("")
 enemyTimer = NodePath("EnemyTimer")
+
+[node name="playerSpawnPoint" type="Node2D" parent="." unique_id=1113993403]
+position = Vector2(157, 116)
 
 [node name="groundSprite" type="Sprite2D" parent="." unique_id=1797830883]
 texture = ExtResource("1_dphjl")
@@ -57,9 +58,6 @@ collision_mask = 0
 position = Vector2(170, -8.5)
 shape = SubResource("RectangleShape2D_6m72w")
 
-[node name="Player" parent="." unique_id=400971612 instance=ExtResource("2_sl2e5")]
-position = Vector2(148, 152)
-
 [node name="BulletSpawner" type="Node2D" parent="." unique_id=133266137]
 script = ExtResource("2_v5dby")
 
@@ -69,6 +67,3 @@ script = ExtResource("3_v5dby")
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1526726484]
 wait_time = 5.0
 autostart = true
-
-[node name="UI" parent="." unique_id=1339133992 node_paths=PackedStringArray("player") instance=ExtResource("6_t5ptc")]
-player = NodePath("../Player")

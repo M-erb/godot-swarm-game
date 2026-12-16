@@ -8,7 +8,7 @@ enum States {Idle, Walk, Hurt, Dying}
 @export_category('Stats')
 @export var state:States = States.Idle
 @export var expCollected:int = 0
-@export var health:int = 100
+@export var health:int = 27
 @export var debug:= false
 @export_category('Modifiers')
 @export var maxHealth:int = 100
@@ -33,7 +33,7 @@ enum States {Idle, Walk, Hurt, Dying}
 func _ready() -> void:
 	actionTimer.timeout.connect(action)
 	magnetSphere.shape.radius = magnetStrength
-	health = maxHealth
+	# health = maxHealth
 
 func _process(_delta: float) -> void:
 	actionTimer.wait_time = 1 / actionSpeedMod
