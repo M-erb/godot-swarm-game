@@ -21,6 +21,12 @@ func spawnBatch() -> void:
 
 func winGame() -> void:
 	print('you won!')
+	isGameOver = true
+	enemySpawner.killAll()
+	if player:
+		print('found player, set them to Won state')
+		player.state = player.States.Won
+		player.handleWon()
 
 func handleGameOver() -> void:
 	print('world game over')

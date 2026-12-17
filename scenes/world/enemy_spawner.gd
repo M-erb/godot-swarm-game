@@ -18,7 +18,7 @@ func spawnEnemys(amount: int, distance:int = 300) -> void:
 		add_child(enemy)
 		enemy.global_position = enemy.getRandomSpawnPos(player, distance)
 		enemy.reward = Exp.TYPES.values().pick_random()
-
+		
 		enemies.append(enemy)
 		
 		enemy.explode.connect(spawnExplosion)
@@ -48,6 +48,11 @@ func spawnExpIndicator(amt: int, pos: Vector2) -> void:
 	
 	expIndicator.amt = amt
 	expIndicator.global_position = pos
+
+func killAll() -> void:
+	for i in enemies:
+		if i and !i.is_queued_for_deletion():
+			i.applyDmg(i.health + 5)
 
 func clearWorld() -> void:
 	for i in enemies:

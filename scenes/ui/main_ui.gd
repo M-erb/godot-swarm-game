@@ -20,7 +20,7 @@ signal resetGame
 
 var secondsSinceStart := 0.0
 var timeLimitSec := timeLimit * 60
-enum STATES {GameOver, GameWon, Resetting, Playing}
+enum STATES {GameOver, GameWon, Resetting, Playing, Upgrade, Paused}
 var state := STATES.Playing
 
 func _ready() -> void:

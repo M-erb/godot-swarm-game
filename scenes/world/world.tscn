@@ -11,12 +11,11 @@ size = Vector2(20, 286)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6m72w"]
 size = Vector2(359, 17)
 
-[node name="World" type="Node2D" unique_id=722410998 node_paths=PackedStringArray("bulletSpawner", "enemySpawner", "player", "enemyTimer")]
+[node name="World" type="Node2D" unique_id=722410998 node_paths=PackedStringArray("bulletSpawner", "enemySpawner", "enemyTimer")]
 y_sort_enabled = true
 script = ExtResource("1_6m72w")
 bulletSpawner = NodePath("BulletSpawner")
 enemySpawner = NodePath("EnemySpawner")
-player = NodePath("")
 enemyTimer = NodePath("EnemyTimer")
 
 [node name="playerSpawnPoint" type="Node2D" parent="." unique_id=1113993403]
